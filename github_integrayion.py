@@ -4,28 +4,8 @@ import traceback
 from dotenv import load_dotenv
 
 # Load environment variables
-load_dotenv()
-GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
 
-def fetch_pr_changes(repo_owner: str, repo_name: str, pr_number: int) -> list:
-    """Fetch changes from a GitHub pull request.
-    
-    Args:
-        repo_owner: The owner of the GitHub repository
-        repo_name: The name of the GitHub repository
-        pr_number: The number of the pull request to analyze
-        
-    Returns:
-        A list of file changes with detailed information about each change
-    """
-    print(f" Fetching PR changes for {repo_owner}/{repo_name}#{pr_number}")
-    
-    # Fetch PR details
-    pr_url = f"https://api.github.com/repos/{repo_owner}/{repo_name}/pulls/{pr_number}"
-    files_url = f"{pr_url}/files"
-    headers = {'Authorization': f'token {GITHUB_TOKEN}'}
-    
-    try:
+
         # Get PR metadata
         pr_response = requests.get(pr_url, headers=headers)
         pr_response.raise_for_status()
